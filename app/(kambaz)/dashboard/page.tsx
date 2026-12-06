@@ -13,7 +13,6 @@ import { useAccountContext } from "../account/AccountContext";
 export default function Dashboard() {
   const courses = useCoursesStore((state) => state.courses);
   const addCourse = useCoursesStore((state) => state.addCourse);
-  const updateCourse = useCoursesStore((state) => state.updateCourse);
   const deleteCourse = useCoursesStore((state) => state.deleteCourse);
   const setCourses = useCoursesStore((state) => state.setCourses);
   const [course, setCourse] = useState<Course>(emptyCourse);
@@ -55,8 +54,8 @@ export default function Dashboard() {
   };
 
   const onUpdateCourse = async () => {
-    const saved = await client.updateCourse(course);
-    updateCourse(saved);
+    await client.updateCourse(course);
+    await load();
   };
 
   const visibleCourses = courses;

@@ -14,7 +14,7 @@ const LINKS = [
   { href: "/", id: "wd-kambaz-link", label: "Kambaz", match: () => false },
   { href: "https://kambaz.dev/book/ch3", id: "wd-book-ch3-link", label: "Book Ch3", match: () => false },
   { href: "https://github.com/john101506/webdev-server", id: "wd-server-github-link", label: "Node GitHub", match: () => false },
-  { href: "https://webdev-server-g6u2.onrender.com", id: "wd-server-render-link", label: "Render Server", match: () => false },
+  { href: "https://webdev-server-ch6-vley.onrender.com", id: "wd-server-render-link", label: "Render Server", match: () => false },
 ] as const;
 
 /* 

@@ -41,8 +41,8 @@ export default function AssignmentEditor() {
   };
 
   const onUpdateAssignment = async () => {
-    const saved = await client.updateAssignment(assignment);
-    updateAssignment(saved);
+    await client.updateAssignment(assignment);
+    updateAssignment(assignment);
   };
 
   const save = async () => {
