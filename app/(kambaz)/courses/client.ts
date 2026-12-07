@@ -72,3 +72,46 @@ export const findUsersForCourse = async (courseId: string) => {
   const response = await axios.get(`${COURSES_API}/${courseId}/users`);
   return response.data;
 };
+const QUIZZES_API = `${HTTP_SERVER}/api/quizzes`;
+export const findQuizzesForCourse = async (courseId: string) => {
+  const { data } = await axios.get(`${COURSES_API}/${courseId}/quizzes`);
+  return data;
+};
+export const createQuizForCourse = async (courseId: string, quiz: unknown) => {
+  const { data } = await axios.post(`${COURSES_API}/${courseId}/quizzes`, quiz);
+  return data;
+};
+export const findQuizById = async (quizId: string) => {
+  const { data } = await axios.get(`${QUIZZES_API}/${quizId}`);
+  return data;
+};
+export const updateQuiz = async (quiz: { _id: string }) => {
+  const { data } = await axios.put(`${QUIZZES_API}/${quiz._id}`, quiz);
+  return data;
+};
+export const deleteQuiz = async (quizId: string) => {
+  const { data } = await axios.delete(`${QUIZZES_API}/${quizId}`);
+  return data;
+};
+export const submitQuizAttempt = async (
+  quizId: string,
+  answers: { question: string; answer: string }[],
+) => {
+  const { data } = await axiosWithCredentials.post(
+    `${QUIZZES_API}/${quizId}/attempts`,
+    { answers },
+  );
+  return data;
+};
+export const findLatestQuizAttempt = async (quizId: string) => {
+  const { data } = await axiosWithCredentials.get(
+    `${QUIZZES_API}/${quizId}/attempts/latest`,
+  );
+  return data;
+};
+export const findLatestQuizAttemptsForCourse = async (courseId: string) => {
+  const { data } = await axiosWithCredentials.get(
+    `${COURSES_API}/${courseId}/quiz-attempts`,
+  );
+  return data;
+};
