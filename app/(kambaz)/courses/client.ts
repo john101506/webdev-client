@@ -115,3 +115,7 @@ export const findLatestQuizAttemptsForCourse = async (courseId: string) => {
   );
   return data;
 };
+export const findCourseById = async (courseId: string) => {
+  const { data } = await axios.get(`${COURSES_API}/${courseId}`);
+  return data;
+};

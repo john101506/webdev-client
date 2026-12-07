@@ -80,3 +80,17 @@ export const availability = (quiz: Quiz) => {
   }
   return "Available";
 };
+
+export const QUIZ_TYPES: Record<string, string> = {
+  GRADED_QUIZ: "Graded Quiz",
+  PRACTICE_QUIZ: "Practice Quiz",
+  GRADED_SURVEY: "Graded Survey",
+  UNGRADED_SURVEY: "Ungraded Survey",
+};
+
+export const ASSIGNMENT_GROUPS: Record<string, string> = {
+  QUIZZES: "Quizzes",
+  EXAMS: "Exams",
+  ASSIGNMENTS: "Assignments",
+  PROJECT: "Project",
+};

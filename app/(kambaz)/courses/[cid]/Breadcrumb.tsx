@@ -8,7 +8,7 @@ export default function Breadcrumb({
   course: { name: string } | undefined;
 }) {
   const pathname = usePathname() ?? "";
-  const section = pathname.split("/").pop() ?? "";
+  const section = pathname.split("/")[3] ?? "";
   const label =
     section === "table"
       ? "People"
