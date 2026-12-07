@@ -85,7 +85,7 @@ export const findQuizById = async (quizId: string) => {
   const { data } = await axios.get(`${QUIZZES_API}/${quizId}`);
   return data;
 };
-export const updateQuiz = async (quiz: { _id: string }) => {
+export const updateQuiz = async (quiz: { _id: string; [key: string]: unknown }) => {
   const { data } = await axios.put(`${QUIZZES_API}/${quiz._id}`, quiz);
   return data;
 };

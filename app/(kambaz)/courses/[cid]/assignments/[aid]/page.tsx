@@ -9,10 +9,13 @@ import {
   type Assignment,
 } from "../../../../store/assignmentsStore";
 import * as client from "../../../client";
+import { useAccountContext } from "../../../../account/AccountContext";
 
 export default function AssignmentEditor() {
   const { cid, aid } = useParams<{ cid: string; aid: string }>();
   const router = useRouter();
+  const { currentUser } = useAccountContext();
+  const isFaculty = currentUser?.role === "FACULTY";
   const assignments = useAssignmentsStore((state) => state.assignments);
   const addAssignment = useAssignmentsStore((state) => state.addAssignment);
   const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
@@ -59,6 +62,7 @@ export default function AssignmentEditor() {
       <label htmlFor="wd-name">Assignment Name</label>
       <input
         id="wd-name"
+        readOnly={!isFaculty}
         value={assignment.title}
         onChange={(e) => setAssignment({ ...assignment, title: e.target.value })}
       />{" "}
@@ -66,6 +70,7 @@ export default function AssignmentEditor() {
       <span id="wd-assignment-id">Assignment id: {aid}</span> <br /><br />
       <textarea
         id="wd-description"
+        readOnly={!isFaculty}
         rows={8}
         className="w-full"
         value={assignment.description}
@@ -81,6 +86,7 @@ export default function AssignmentEditor() {
             <td>
               <input
                 id="wd-points"
+        readOnly={!isFaculty}
                 type="number"
                 value={assignment.points}
                 onChange={(e) => setAssignment({ ...assignment, points: Number(e.target.value) })}
@@ -95,6 +101,7 @@ export default function AssignmentEditor() {
               <input
                 type="date"
                 id="wd-due-date"
+        readOnly={!isFaculty}
                 value={assignment.due}
                 onChange={(e) => setAssignment({ ...assignment, due: e.target.value })}
               />
@@ -108,6 +115,7 @@ export default function AssignmentEditor() {
               <input
                 type="date"
                 id="wd-available-from"
+        readOnly={!isFaculty}
                 value={assignment.available}
                 onChange={(e) => setAssignment({ ...assignment, available: e.target.value })}
               />
@@ -121,6 +129,7 @@ export default function AssignmentEditor() {
               <input
                 type="date"
                 id="wd-available-until"
+        readOnly={!isFaculty}
                 value={assignment.until ?? ""}
                 onChange={(e) => setAssignment({ ...assignment, until: e.target.value })}
               />
@@ -132,9 +141,11 @@ export default function AssignmentEditor() {
       <Link href={`/courses/${cid}/assignments`} id="wd-cancel">
         Cancel
       </Link>{" "}
-      <button type="button" id="wd-save" onClick={save}>
-        Save
-      </button>
+      {isFaculty && (
+        <button type="button" id="wd-save" onClick={save}>
+          Save
+        </button>
+      )}
     </div>
   );
 }

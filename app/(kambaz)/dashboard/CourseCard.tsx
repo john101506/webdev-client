@@ -9,6 +9,7 @@ export default function CourseCard({
   enrolled,
   showEnroll,
   onToggleEnroll,
+  canEdit,
 }: {
   course: Course;
   onEdit: () => void;
@@ -16,6 +17,7 @@ export default function CourseCard({
   enrolled: boolean;
   showEnroll: boolean;
   onToggleEnroll: () => void;
+  canEdit: boolean;
 }) {
   return (
     <div className="wd-dashboard-course w-[300px] max-w-full overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm">
@@ -58,6 +60,8 @@ export default function CourseCard({
               {enrolled ? "Unenroll" : "Enroll"}
             </button>
           )}
+          {canEdit && (
+          <>
           <button
             type="button"
             id="wd-edit-course-click"
@@ -80,6 +84,8 @@ export default function CourseCard({
           >
             Delete
           </button>
+          </>
+          )}
         </div>
       </Link>
     </div>

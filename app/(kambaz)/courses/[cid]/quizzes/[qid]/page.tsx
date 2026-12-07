@@ -7,10 +7,13 @@ import * as client from "../../../client";
 import {
   ASSIGNMENT_GROUPS,
   QUIZ_TYPES,
+  availability,
   formatDate,
   quizPoints,
   type Quiz,
+  type QuizAttempt,
 } from "../types";
+import QuizResults from "./QuizResults";
 
 const yesNo = (value: boolean) => (value ? "Yes" : "No");
 
@@ -20,28 +23,50 @@ export default function QuizDetails() {
   const { currentUser } = useAccountContext();
   const isFaculty = currentUser?.role === "FACULTY";
   const [quiz, setQuiz] = useState<Quiz | null>(null);
+  const [latest, setLatest] = useState<QuizAttempt | null>(null);
 
   useEffect(() => {
     const load = async () => {
       setQuiz(await client.findQuizById(qid));
+      if (currentUser && currentUser.role !== "FACULTY") {
+        setLatest(await client.findLatestQuizAttempt(qid));
+      }
     };
     load();
-  }, [qid]);
+  }, [qid, currentUser]);
 
   if (!quiz) return null;
 
   if (!isFaculty) {
+    const allowed = quiz.multipleAttempts ? quiz.howManyAttempts : 1;
+    const used = latest?.attemptNumber ?? 0;
+    const canTake =
+      quiz.published && availability(quiz) === "Available" && used < allowed;
     return (
-      <div id="wd-quiz-details">
+      <div id="wd-quiz-details" className="max-w-3xl">
         <h2 className="mb-4 text-2xl font-semibold">{quiz.title}</h2>
-        <button
-          type="button"
-          id="wd-quiz-start"
-          onClick={() => router.push(`/courses/${cid}/quizzes/${qid}/take`)}
-          className="rounded bg-red-600 px-4 py-2 text-white"
-        >
-          Start Quiz
-        </button>
+        {canTake ? (
+          <button
+            type="button"
+            id="wd-quiz-start"
+            onClick={() => router.push(`/courses/${cid}/quizzes/${qid}/take`)}
+            className="mb-4 rounded bg-red-600 px-4 py-2 text-white"
+          >
+            Start Quiz
+          </button>
+        ) : (
+          <p className="mb-4 text-neutral-600">
+            {used >= allowed ? "No attempts remaining." : availability(quiz)}
+          </p>
+        )}
+        {latest && (
+          <>
+            <h3 className="mb-2 text-lg font-semibold">
+              Last Attempt (Attempt {latest.attemptNumber} of {allowed})
+            </h3>
+            <QuizResults quiz={quiz} attempt={latest} />
+          </>
+        )}
       </div>
     );
   }

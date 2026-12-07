@@ -17,6 +17,7 @@ export default function Dashboard() {
   const setCourses = useCoursesStore((state) => state.setCourses);
   const [course, setCourse] = useState<Course>(emptyCourse);
   const { currentUser } = useAccountContext();
+  const isFaculty = currentUser?.role === "FACULTY";
   const [showAllCourses, setShowAllCourses] = useState(false);
   const [myCourseIds, setMyCourseIds] = useState<string[]>([]);
 
@@ -82,6 +83,8 @@ export default function Dashboard() {
         </button>
       </h1>
       <hr />
+      {isFaculty && (
+      <>
       <h5 className="flex flex-wrap items-center gap-2">
         New Course
         <button
@@ -128,6 +131,8 @@ export default function Dashboard() {
         id="wd-course-description"
       />
       <hr />
+      </>
+      )}
       <h2 id="wd-dashboard-published">Published Courses ({visibleCourses.length})</h2>
       <hr />
       <div
@@ -143,6 +148,7 @@ export default function Dashboard() {
             enrolled={isEnrolled(c._id)}
             showEnroll={!!currentUser}
             onToggleEnroll={() => onToggleEnroll(c._id)}
+            canEdit={isFaculty}
           />
         ))}
       </div>
