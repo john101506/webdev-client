@@ -53,21 +53,21 @@ export default function Profile() {
         id="wd-firstname"
         placeholder="First Name"
         className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
-        value={profile.firstName}
+        value={profile.firstName ?? ""}
         onChange={(e) => setProfile({ ...profile, firstName: e.target.value })}
       />
       <input
         id="wd-lastname"
         placeholder="Last Name"
         className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
-        value={profile.lastName}
+        value={profile.lastName ?? ""}
         onChange={(e) => setProfile({ ...profile, lastName: e.target.value })}
       />
       <input
         id="wd-email"
         type="email"
         className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
-        value={profile.email}
+        value={profile.email ?? ""}
         onChange={(e) => setProfile({ ...profile, email: e.target.value })}
       />
       <select
