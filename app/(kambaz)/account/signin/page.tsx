@@ -47,6 +47,10 @@ export default function Signin() {
       <Link href="/account/signup" id="wd-signup-link">
         Sign up
       </Link>
+      <br />
+      <Link href="/project" id="wd-project-info-link">
+        Project Info
+      </Link>
     </div>
   );
 }
